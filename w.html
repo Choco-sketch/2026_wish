@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy New Year, My Pookie! 💜</title>
+    <style>
+        body {
+            background: linear-gradient(45deg, #8a2be2, #ff1493, #00bfff);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .card {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px gold;
+            margin: 20px auto;
+            max-width: 500px;
+            animation: bounce 1s;
+        }
+        
+        .message {
+            font-size: 2.5em;
+            color: #8a2be2;
+            text-shadow: 3px 3px 0 pink;
+            margin: 20px 0;
+        }
+        
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end);
+        }
+        
+        .hearts span {
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+            font-size: 2em;
+            margin: 0 5px;
+        }
+        
+        .bts-theme {
+            background: linear-gradient(45deg, #8a2be2, #9370db);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid gold;
+        }
+        
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            font-family: inherit;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .caption {
+            font-size: 1.5em;
+            color: #ff69b4;
+            margin: 15px 0;
+        }
+        
+        .fireworks {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts">
+        <span>💜</span><span>💖</span><span>✨</span><span>🎉</span><span>🌸</span>
+    </div>
+    
+    <h1>For My Lovely Cute Small Sister! 🎀</h1>
+    
+    <button onclick="openCard(1)">Open Card 1 🎁</button>
+    <button onclick="openCard(2)">Open Card 2 🌸</button>
+    <button onclick="openCard(3)">Open Card 3 💜</button>
+    <button onclick="openCard(4)">Open Card 4 🎵</button>
+    
+    <div id="card1" class="card">
+        <div class="message typing">HAPPY NEW YEAR MOTU! 🐻💕</div>
+        <p class="caption">"To the Ghubluuuuu!"</p>
+        <div class="bts-theme">💜 namjoon paglu! 💜</div>
+    </div>
+    
+    <div id="card2" class="card">
+        <div class="message">May your year sparkle like JK's smile! ✨</div>
+        <p class="caption">"May I continue iritating"</p>
+        <div class="bts-theme">🎵 jing kook paglu! 🎵</div>
+    </div>
+    
+    <div id="card3" class="card">
+        <div class="message">More precious than all BTS albums combined! 💿</div>
+        <p class="caption">" you still in 2026!"</p>
+        <div class="bts-theme">💖 jimin paglu! 💖</div>
+    </div>
+    
+    <div id="card4" class="card">
+        <div class="message">Let's make memories better than Butter! 🧈✨</div>
+        <p class="caption">"Motu bacchaaaaa!"</p>
+        <div class="bts-theme">🌟 suga paglu! 🌟</div>
+    </div>
+    
+    <audio id="btsSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function openCard(cardNumber) {
+            // Hide all cards first
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            // Show selected card
+            document.getElementById('card' + cardNumber).style.display = 'block';
+            
+            // Create fireworks
+            createFireworks();
+            
+            // Play a sound
+            let sound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3');
+            sound.play();
+        }
+        
+        function playSound() {
+            document.getElementById('btsSound').play();
+        }
+        
+        function createFireworks() {
+            for(let i = 0; i < 50; i++) {
+                let firework = document.createElement('div');
+                firework.className = 'fireworks';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 100 + 'vh';
+                firework.style.background = ['gold', '#ff1493', '#00bfff', '#8a2be2'][Math.floor(Math.random()*4)];
+                document.body.appendChild(firework);
+                
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+        }
+        
+        // Auto-open first card after 2 seconds
+        setTimeout(() => openCard(1), 2000);
+    </script>
+</body>
+</html>
